@@ -2,8 +2,8 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <AssemblyName>Haven.Client</AssemblyName>
-    <Version>0.3.40</Version>
-    <ApplicationIcon>..\..\web\haven.ico</ApplicationIcon>
+    <Version>0.3.42</Version>
+    <ApplicationIcon>..\assets\haven.ico</ApplicationIcon>
     <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <UseWinUI>true</UseWinUI>

@@ -60,20 +60,20 @@ function Find-ISCC {
 
 try {
     $project = $PSScriptRoot
-    $projectMarker = Join-Path $project 'client\Haven.Client\Haven.Client.csproj'
+    $projectMarker = Join-Path $project 'client\Haven.Client.csproj'
     if (-not (Test-Path $projectMarker -PathType Leaf)) {
         $nestedProject = Get-ChildItem -Path $PSScriptRoot -Directory -Force -ErrorAction SilentlyContinue |
-            Where-Object { Test-Path (Join-Path $_.FullName 'client\Haven.Client\Haven.Client.csproj') -PathType Leaf } |
+            Where-Object { Test-Path (Join-Path $_.FullName 'client\Haven.Client.csproj') -PathType Leaf } |
             Select-Object -First 1
-        if ($nestedProject) { $project = $nestedProject.FullName; $projectMarker = Join-Path $project 'client\Haven.Client\Haven.Client.csproj' }
+        if ($nestedProject) { $project = $nestedProject.FullName; $projectMarker = Join-Path $project 'client\Haven.Client.csproj' }
     }
     if (-not (Test-Path $projectMarker -PathType Leaf)) {
-        throw 'Полный проект не найден рядом со сборщиком. Распакуй весь ZIP и запусти BAT из папки, где находятся Cargo.toml, client, installer и src.'
+        throw 'Полный проект не найден рядом со сборщиком. Распакуй весь ZIP и запусти BAT из папки, где находятся Cargo.toml внутри host, client, installer и host\\src.'
     }
     $clientProject = $projectMarker
     $installerScript = Join-Path $project 'installer\Haven.iss'
-    $releaseHost = Join-Path $project 'target\release\haven-host.exe'
-    $publishDir = Join-Path $project 'client\Haven.Client\bin\x64\Release\net8.0-windows10.0.19041.0\win-x64\publish'
+    $releaseHost = Join-Path $project 'host\target\release\haven-host.exe'
+    $publishDir = Join-Path $project 'client\bin\x64\Release\net8.0-windows10.0.19041.0\win-x64\publish'
 
     Write-Host 'Haven native WinUI 3 builder for Windows 10/11 x64' -ForegroundColor Cyan
     Write-Host 'The first build may install Rust, .NET 8 SDK, Visual Studio C++ Build Tools, Inno Setup and NuGet packages.'
@@ -176,7 +176,7 @@ try {
         'exit /b %errorlevel%'
     ) | Set-Content -Encoding ASCII $cmdFile
     try {
-        Push-Location $project
+        Push-Location (Join-Path $project 'host')
         try {
             & $env:ComSpec /d /c "`"$cmdFile`""
             if ($LASTEXITCODE -ne 0) { throw 'Rust Host build failed.' }
@@ -218,8 +218,8 @@ try {
         [Array]::Copy($tail, 0, $result, $head.Length + $marker.Length, $tail.Length)
         [System.IO.File]::WriteAllBytes($Path, $result)
     }
-    Remove-Item (Join-Path $project 'client\Haven.Client\bin') -Recurse -Force -ErrorAction SilentlyContinue
-    Remove-Item (Join-Path $project 'client\Haven.Client\obj') -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item (Join-Path $project 'client\bin') -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item (Join-Path $project 'client\obj') -Recurse -Force -ErrorAction SilentlyContinue
     $publishArgs = @($clientProject, '/restore', '/t:Publish', '/nologo', '/m', '/verbosity:diag', '/p:Configuration=Release', '/p:Platform=x64', '/p:RuntimeIdentifier=win-x64', '/p:SelfContained=true')
     Push-Location $project
     try {
@@ -318,7 +318,7 @@ try {
     Copy-Item $releaseHost -Destination (Join-Path $portableDir 'haven-host.exe') -Force
     Copy-Item (Join-Path $project 'Start-Haven.ps1') -Destination (Join-Path $portableDir 'Start-Haven.ps1') -Force
     Copy-Item (Join-Path $project 'ZAPUSTIT-HAVEN.bat') -Destination (Join-Path $portableDir 'ZAPUSTIT-HAVEN.bat') -Force
-    Copy-Item (Join-Path $project 'web\haven.ico') -Destination (Join-Path $portableDir 'Haven-Wings.ico') -Force
+    Copy-Item (Join-Path $project 'assets\haven.ico') -Destination (Join-Path $portableDir 'Haven-Wings.ico') -Force
     try {
         $shortcutPath = Join-Path $portableDir 'Haven Control.lnk'
         $powershellExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
@@ -343,19 +343,19 @@ try {
     if (-not (Test-Path $setup -PathType Leaf)) { throw "Installer was not produced: $setup" }
 
     Write-Host 'Removing temporary build artifacts...' -ForegroundColor Yellow
-    Push-Location $project
+    Push-Location (Join-Path $project 'host')
     try {
         & $cargo clean
         if ($LASTEXITCODE -ne 0) { Write-Warning 'Cargo cleanup was incomplete.' }
     } finally { Pop-Location }
-    Remove-Item (Join-Path $project 'client\Haven.Client\bin') -Recurse -Force -ErrorAction SilentlyContinue
-    Remove-Item (Join-Path $project 'client\Haven.Client\obj') -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item (Join-Path $project 'client\bin') -Recurse -Force -ErrorAction SilentlyContinue
+    Remove-Item (Join-Path $project 'client\obj') -Recurse -Force -ErrorAction SilentlyContinue
     Write-Host "WinUI logs preserved in: $logsDir" -ForegroundColor DarkGray
 
     Write-Host ''
     Write-Host "DONE! Installer: $setup" -ForegroundColor Green
     Write-Host "Portable diagnostic launcher: $(Join-Path $portableDir 'ZAPUSTIT-HAVEN.bat')" -ForegroundColor Green
-    Start-Process explorer.exe (Join-Path $project 'output')
+    try { Start-Process explorer.exe (Join-Path $project 'output') } catch { Write-Warning ('Could not open the output folder automatically: ' + $_.Exception.Message) }
 } catch {
     $exitCode = 1
     Write-Host ''

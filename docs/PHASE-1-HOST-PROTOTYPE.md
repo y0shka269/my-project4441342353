@@ -3,9 +3,9 @@
 > Snapshot from before the native WinUI migration. Some statements below are obsolete; the current state is tracked in `WINDOWS_NATIVE_REMOTE_PLAN.md`.
 
 ## Done in this workspace
-- Moved the former monolithic Rust entrypoint implementation into `src/app.rs`.
-- Kept `src/main.rs` as the desktop entrypoint wrapper.
-- Added `src/bin/haven-host.rs` as a headless Host prototype that starts the existing local controller and stays alive without creating the app window.
+- Moved the former monolithic Rust entrypoint implementation into `host/src/app.rs`.
+- Kept `host/src/main.rs` as the desktop entrypoint wrapper.
+- Added `host/src/main.rs` as a headless Host prototype that starts the existing local controller and stays alive without creating the app window.
 - Adjusted Discord module references so the shared implementation compiles both as the desktop binary and as the Host binary.
 
 ## Not done / known limitations
