@@ -22,6 +22,7 @@ public sealed partial class MainWindow : Window
     private bool _followSystemTheme = true;
     private string _accentPreference = "Coral";
     private string _selectedNavigation = "overview";
+    private Grid ShellRoot => (Grid)Content;
 
     public MainWindow()
     {
@@ -276,7 +277,7 @@ public sealed partial class MainWindow : Window
 
     private void TitleBar_PointerPressed(object sender, PointerRoutedEventArgs e)
     {
-        if (!e.GetCurrentPoint(TitleBarDragArea).Properties.IsLeftButtonPressed) return;
+        if (sender is not UIElement dragArea || !e.GetCurrentPoint(dragArea).Properties.IsLeftButtonPressed) return;
         e.Handled = true;
         var hwnd = WindowNative.GetWindowHandle(this);
         ReleaseCapture();
