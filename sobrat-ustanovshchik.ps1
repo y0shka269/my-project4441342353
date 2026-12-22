@@ -343,7 +343,7 @@ try {
     if (-not (Test-Path $setup -PathType Leaf)) { throw "Installer was not produced: $setup" }
 
     Write-Host 'Removing temporary build artifacts...' -ForegroundColor Yellow
-    Push-Location $project
+    Push-Location (Join-Path $project 'host')
     try {
         & $cargo clean
         if ($LASTEXITCODE -ne 0) { Write-Warning 'Cargo cleanup was incomplete.' }
@@ -355,7 +355,7 @@ try {
     Write-Host ''
     Write-Host "DONE! Installer: $setup" -ForegroundColor Green
     Write-Host "Portable diagnostic launcher: $(Join-Path $portableDir 'ZAPUSTIT-HAVEN.bat')" -ForegroundColor Green
-    Start-Process explorer.exe (Join-Path $project 'output')
+    try { Start-Process explorer.exe (Join-Path $project 'output') } catch { Write-Warning ('Could not open the output folder automatically: ' + $_.Exception.Message) }
 } catch {
     $exitCode = 1
     Write-Host ''

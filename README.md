@@ -9,7 +9,7 @@ Haven состоит из одного нативного WinUI 3 Client и од
 
 - Discord OAuth2 Authorization Code + PKCE: scopes `identify` и `guilds.members.read`.
 - Host получает Discord-профиль и проверяет членство и точный ID требуемой роли через Discord API. Только после успешной проверки `authorized=true`, после чего открыт полный доступ к локальным управляющим API. Парольный второй фактор не предусмотрен.
-- OAuth callback: `http://127.0.0.1:4174/oauth/callback`. Его необходимо зарегистрировать в Discord Developer Portal. Client ID, Guild ID и Role ID пока находятся в `src/discord.rs`; мастер настройки и хранение параметров Host будут отдельной задачей этапа 3. Секреты в репозитории и логах не хранить.
+- OAuth callback: `http://127.0.0.1:4174/oauth/callback`. Его необходимо зарегистрировать в Discord Developer Portal. Client ID, Guild ID и Role ID пока находятся в `host/src/discord.rs`; мастер настройки и хранение параметров Host будут отдельной задачей этапа 3. Секреты в репозитории и логах не хранить.
 - Refresh token, если Discord его возвращает, хранится в Windows DPAPI с областью текущего Windows-пользователя. Host повторно проверяет членство и роль не реже одного раза в час; при ошибке проверки доступ закрывается. Если refresh token отсутствует или истёк, пользователь входит повторно. Для обновления токена без client secret Discord-приложение должно быть настроено как Public Client в Developer Portal; сам client secret Haven не хранит. Если Discord не возвращает refresh token, текущий вход действует до завершения Host, а после перезапуска потребуется повторная авторизация.
 - API Host слушает только `127.0.0.1`; порт 4174 и RCON не открывать в Интернет.
 - Все управляющие `/api/*` закрыты проверкой Discord authorization. Исключения только для handshake/installer probe, Discord login/status/logout и OAuth callback. `/api/app/settings`, `/api/app/pick-folder`, `/api/app/quit`, `/api/start`, `/api/stop`, файлы и backup требуют авторизации.
@@ -21,9 +21,18 @@ Haven состоит из одного нативного WinUI 3 Client и од
 - Host log — ограниченный кольцевой хвост; статус не отправляет весь накопленный лог. Информация из `logs/latest.log` читается хвостом максимум 1 MiB, а память Host — максимум 128 KiB для расчёта статуса.
 - Installer проверяет порт 4174 и путь процесса, не присоединяется к Host из другой папки и не вызывает неавторизованный `/api/stop`. Установка прерывается, если запущенный Minecraft/Host нельзя безопасно идентифицировать.
 
+## Структура репозитория
+
+- `client/` — WinUI 3 Client и XAML-страницы.
+- `host/` — Rust Host, Cargo manifest/lockfile и исходники в `host/src/`.
+- `assets/` — иконки и графические ресурсы.
+- `installer/` — сценарий Inno Setup.
+- `docs/` — инструкции, статус и дорожная карта.
+- `archive/` — исходный ZIP Build 72 для исторической сверки.
+
 ## Сборка и запуск на Windows
 
-1. Распакуй архив целиком в новую папку.
+1. Клонируй репозиторий целиком или распакуй исходный архив в новую папку.
 2. Запусти `sobrat-ustanovshchik.bat`.
 3. После завершения сборки используй `output\Haven-Portable\ZAPUSTIT-HAVEN.bat` или `Haven Control.lnk`; установщик — `output\Haven-Setup.exe`.
 4. Для установки запускай Setup обычным двойным щелчком и подтверждай системный UAC-запрос. Не запускай Setup через «Запуск от имени другого пользователя» или из чужой административной учётной записи: post-install запуск с `runasoriginaluser` должен вернуться к тому же Windows-пользователю, чьи `%LOCALAPPDATA%`, настройки и DPAPI-сессия используются Haven.
@@ -57,3 +66,8 @@ Haven состоит из одного нативного WinUI 3 Client и од
 2. Затем обновить UI: Mica, сетки/карточки, анимации, hover/focus и DPI/window behavior.
 3. Затем remote pairing, Discord setup wizard, client-side OAuth callback, encrypted direct transport и relay fallback. До этого Host остаётся только loopback.
 4. После удалённого доступа: audit log, игроки, scheduled backups/restore, crash restart и Discord webhook.
+
+
+## Автоматическая сборка
+
+Pull request в `main` запускает workflow **Windows build** на Windows x64. После успешного завершения установщик и Portable-папка публикуются как артефакт `Haven-Windows-x64`. Успешный запуск workflow сам по себе не заменяет проверку запуска на реальной Windows 10/11 машине.

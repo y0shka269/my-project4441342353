@@ -61,7 +61,7 @@
 - Disconnect relay не останавливает локальный Minecraft Host.
 
 ## Текущий прогресс (исходники 0.3.25)
-- Host target выделен как `haven-host`; `src/main.rs` запускает только headless Host API на `127.0.0.1:4174`.
+- Host target выделен как `haven-host`; `host/src/main.rs` запускает только headless Host API на `127.0.0.1:4174`.
 - Удалены Rust-зависимости Tao, Wry и tray-icon, WebView bootstrap/window loop и embedded HTML. Файл `web/index.html` исключён; остались только графические ресурсы.
 - WinUI Client при старте проверяет handshake, затем при необходимости запускает соседний `haven-host.exe`. Host живёт отдельным процессом и не зависит от окна UI.
 - Inno Setup обновлён: устанавливает WinUI publish output и `haven-host.exe`, запускает `Haven.Client.exe`, а при обновлении использует Host API на порту 4174.
