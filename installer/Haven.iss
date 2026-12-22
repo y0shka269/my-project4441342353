@@ -19,7 +19,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 ArchitecturesAllowed=x64compatible
 PrivilegesRequired=admin
 WizardStyle=modern
-SetupIconFile=..\web\haven.ico
+SetupIconFile=..\assets\haven.ico
 DisableProgramGroupPage=yes
 Compression=lzma2
 SolidCompression=yes
@@ -32,9 +32,9 @@ Name: "{localappdata}\Haven\logs"; Permissions: users-modify
 Type: filesandordirs; Name: "{app}\mc-control.exe.WebView2"
 Type: files; Name: "{app}\mc-control.exe"
 [Files]
-Source: "..\target\release\haven-host.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\client\Haven.Client\bin\x64\Release\net8.0-windows10.0.19041.0\win-x64\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\web\haven.ico"; DestDir: "{app}"; DestName: "Haven-Wings.ico"; Flags: ignoreversion
+Source: "..\host\target\release\haven-host.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\client\bin\x64\Release\net8.0-windows10.0.19041.0\win-x64\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\assets\haven.ico"; DestDir: "{app}"; DestName: "Haven-Wings.ico"; Flags: ignoreversion
 Source: "..\Start-Haven.ps1"; DestDir: "{app}"; Flags: ignoreversion
 [Icons]
 Name: "{group}\Haven Control"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoLogo -NoProfile -ExecutionPolicy Bypass -NoExit -File ""{app}\Start-Haven.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\Haven-Wings.ico"
