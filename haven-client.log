@@ -552,3 +552,60 @@ Exception.Data:
   __RestrictedErrorObjectReference: WinRT.ObjectReferenceWithContext`1[WinRT.Interop.IUnknownVftbl]
   __HasRestrictedLanguageErrorObject: False
 
+[2026-12-22T15:46:49.2731119+03:00] App constructor entered.
+
+[2026-12-22T15:46:49.3063048+03:00] Startup environment: AppVersion=0.3.42.0; OS=Microsoft Windows NT 10.0.26300.0; OSArchitecture=X64; ProcessArchitecture=X64; Runtime=.NET 8.0.34; ProcessPath=E:\Haven Minecraft Control\Haven.Client.exe; BaseDirectory=E:\Haven Minecraft Control\
+
+[2026-12-22T15:46:49.3104732+03:00] App.InitializeComponent completed.
+
+[2026-12-22T15:46:49.3139010+03:00] Application object created.
+
+[2026-12-22T15:46:49.4193690+03:00] Launch requested.
+
+[2026-12-22T15:46:49.5080837+03:00] MainWindow constructor entered; InitializeComponent is starting.
+
+[2026-12-22T15:46:49.5253445+03:00] MainWindow.InitializeComponent failed.
+Exception.ToString():
+Microsoft.UI.Xaml.Markup.XamlParseException: XAML parsing failed.
+   at WinRT.ExceptionHelpers.<ThrowExceptionForHR>g__Throw|38_0(Int32 hr)
+   at WinRT.ExceptionHelpers.ThrowExceptionForHR(Int32 hr)
+   at ABI.Microsoft.UI.Xaml.IApplicationStaticsMethods.LoadComponent(IObjectReference _obj, Object component, Uri resourceLocator, ComponentResourceLocation componentResourceLocation)
+   at Microsoft.UI.Xaml.Application.LoadComponent(Object component, Uri resourceLocator, ComponentResourceLocation componentResourceLocation)
+   at Haven.Client.MainWindow.InitializeComponent() in D:\a\my-project4441342353\my-project4441342353\client\obj\x64\Release\net8.0-windows10.0.19041.0\win-x64\MainWindow.g.i.cs:line 87
+   at Haven.Client.MainWindow..ctor() in D:\a\my-project4441342353\my-project4441342353\client\MainWindow.xaml.cs:line 31
+Exception details: Microsoft.UI.Xaml.Markup.XamlParseException
+HRESULT: 0x802B000A
+Source: WinRT.Runtime
+Target: Void <ThrowExceptionForHR>g__Throw|38_0(Int32)
+Exception.Data:
+  Description: Интерфейс не поддерживается
+
+  RestrictedDescription: Unable to cast object of type 'WinRT.IInspectable' to type 'Microsoft.UI.Xaml.Controls.Grid'.
+  RestrictedErrorReference: 
+  RestrictedCapabilitySid: 
+  __RestrictedErrorObjectReference: WinRT.ObjectReferenceWithContext`1[WinRT.Interop.IUnknownVftbl]
+  __HasRestrictedLanguageErrorObject: False
+
+[2026-12-22T15:46:49.6112710+03:00] Startup failed.
+Exception.ToString():
+Microsoft.UI.Xaml.Markup.XamlParseException: XAML parsing failed.
+   at WinRT.ExceptionHelpers.<ThrowExceptionForHR>g__Throw|38_0(Int32 hr)
+   at WinRT.ExceptionHelpers.ThrowExceptionForHR(Int32 hr)
+   at ABI.Microsoft.UI.Xaml.IApplicationStaticsMethods.LoadComponent(IObjectReference _obj, Object component, Uri resourceLocator, ComponentResourceLocation componentResourceLocation)
+   at Microsoft.UI.Xaml.Application.LoadComponent(Object component, Uri resourceLocator, ComponentResourceLocation componentResourceLocation)
+   at Haven.Client.MainWindow.InitializeComponent() in D:\a\my-project4441342353\my-project4441342353\client\obj\x64\Release\net8.0-windows10.0.19041.0\win-x64\MainWindow.g.i.cs:line 87
+   at Haven.Client.MainWindow..ctor() in D:\a\my-project4441342353\my-project4441342353\client\MainWindow.xaml.cs:line 31
+   at Haven.Client.App.OnLaunched(LaunchActivatedEventArgs args) in D:\a\my-project4441342353\my-project4441342353\client\App.xaml.cs:line 39
+Exception details: Microsoft.UI.Xaml.Markup.XamlParseException
+HRESULT: 0x802B000A
+Source: WinRT.Runtime
+Target: Void <ThrowExceptionForHR>g__Throw|38_0(Int32)
+Exception.Data:
+  Description: Интерфейс не поддерживается
+
+  RestrictedDescription: Unable to cast object of type 'WinRT.IInspectable' to type 'Microsoft.UI.Xaml.Controls.Grid'.
+  RestrictedErrorReference: 
+  RestrictedCapabilitySid: 
+  __RestrictedErrorObjectReference: WinRT.ObjectReferenceWithContext`1[WinRT.Interop.IUnknownVftbl]
+  __HasRestrictedLanguageErrorObject: False
+
