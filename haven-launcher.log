@@ -1,0 +1,48 @@
+﻿[2026-12-22T12:40:34.4017137+03:00] ----- Launch request -----
+[2026-12-22T12:40:34.4062290+03:00] Launcher directory: E:\Haven Minecraft Control
+[2026-12-22T12:40:34.4147703+03:00] OS: 10.0.26300.0; 64-bit OS: True; PowerShell: 5.1.26100.10248
+[2026-12-22T12:40:34.4318400+03:00] Client EXE size: 362496 bytes; modified: 2026-12-22T12:39:28.0000000+03:00
+[2026-12-22T12:40:34.4821317+03:00] Windows accepted the client process. PID=10540
+
+===== Haven launch session 2026-12-22T13:02:52.9033554+03:00 =====
+[2026-12-22T13:02:52.9264592+03:00] Launch request received.
+[2026-12-22T13:02:52.9309778+03:00] Launcher directory: E:\Haven Minecraft Control
+[2026-12-22T13:02:52.9324830+03:00] Windows: 10.0.26300.0; build: 26300; 64-bit OS: True
+[2026-12-22T13:02:52.9545767+03:00] PowerShell: 5.1.26100.10248; executable: C:\WINDOWS\system32\WindowsPowerShell\v1.0\powershell.exe
+[2026-12-22T13:02:52.9550802+03:00] User: yoshka; LOCALAPPDATA: C:\Users\yoshka\AppData\Local
+[2026-12-22T13:02:52.9565861+03:00] Launcher log: C:\Users\yoshka\AppData\Local\Haven\logs\haven-launcher.log
+[2026-12-22T13:02:52.9595980+03:00] Looking for client: E:\Haven Minecraft Control\Haven.Client.exe
+[2026-12-22T13:02:52.9666273+03:00] Client found: E:\Haven Minecraft Control\Haven.Client.exe; size: 362496 bytes; modified: 2026-12-22T12:53:06.0000000+03:00
+[2026-12-22T13:02:52.9696375+03:00] Host found: E:\Haven Minecraft Control\haven-host.exe; size: 3068416 bytes
+[2026-12-22T13:02:52.9706411+03:00] Starting Haven.Client.exe...
+[2026-12-22T13:02:53.0113411+03:00] Windows created client process. PID=13292
+[2026-12-22T13:03:03.0376701+03:00] Client log contains a startup failure from this launch session.
+[2026-12-22T13:03:03.0617595+03:00] LAUNCH FAILED: The Haven process is still alive, but its own diagnostic log records a startup failure. See the client log excerpt below.
+
+===== Haven launch session 2026-12-22T15:36:11.7243291+03:00 =====
+[2026-12-22T15:36:11.7394049+03:00] Launch request received.
+[2026-12-22T15:36:11.7439486+03:00] Launcher directory: E:\Haven Minecraft Control
+[2026-12-22T15:36:11.7459558+03:00] Windows: 10.0.26300.0; build: 26300; 64-bit OS: True
+[2026-12-22T15:36:11.7590549+03:00] PowerShell: 5.1.26100.10248; executable: C:\WINDOWS\system32\WindowsPowerShell\v1.0\powershell.exe
+[2026-12-22T15:36:11.7595586+03:00] User: yoshka; LOCALAPPDATA: C:\Users\yoshka\AppData\Local
+[2026-12-22T15:36:11.7605616+03:00] Launcher log: C:\Users\yoshka\AppData\Local\Haven\logs\haven-launcher.log
+[2026-12-22T15:36:11.7640806+03:00] Looking for client: E:\Haven Minecraft Control\Haven.Client.exe
+[2026-12-22T15:36:11.7711128+03:00] Client found: E:\Haven Minecraft Control\Haven.Client.exe; size: 362496 bytes; modified: 2026-12-22T12:31:16.0000000+03:00
+[2026-12-22T15:36:11.7741389+03:00] Host found: E:\Haven Minecraft Control\haven-host.exe; size: 3067904 bytes
+[2026-12-22T15:36:11.7766481+03:00] Starting Haven.Client.exe...
+[2026-12-22T15:36:11.8244118+03:00] Windows created client process. PID=27956
+
+===== Haven launch session 2026-12-22T15:36:52.8664050+03:00 =====
+[2026-12-22T15:36:52.8789893+03:00] Launch request received.
+[2026-12-22T15:36:52.8820112+03:00] Launcher directory: E:\Haven Minecraft Control
+[2026-12-22T15:36:52.8835172+03:00] Windows: 10.0.26300.0; build: 26300; 64-bit OS: True
+[2026-12-22T15:36:52.8945660+03:00] PowerShell: 5.1.26100.10248; executable: C:\WINDOWS\system32\WindowsPowerShell\v1.0\powershell.exe
+[2026-12-22T15:36:52.8955668+03:00] User: yoshka; LOCALAPPDATA: C:\Users\yoshka\AppData\Local
+[2026-12-22T15:36:52.8965693+03:00] Launcher log: C:\Users\yoshka\AppData\Local\Haven\logs\haven-launcher.log
+[2026-12-22T15:36:52.8995818+03:00] Looking for client: E:\Haven Minecraft Control\Haven.Client.exe
+[2026-12-22T15:36:52.9051098+03:00] Client found: E:\Haven Minecraft Control\Haven.Client.exe; size: 362496 bytes; modified: 2026-12-22T12:31:16.0000000+03:00
+[2026-12-22T15:36:52.9071181+03:00] Host found: E:\Haven Minecraft Control\haven-host.exe; size: 3067904 bytes
+[2026-12-22T15:36:52.9076220+03:00] Starting Haven.Client.exe...
+[2026-12-22T15:36:52.9443155+03:00] Windows created client process. PID=14208
+[2026-12-22T15:37:02.9653106+03:00] Client log contains a startup failure from this launch session.
+[2026-12-22T15:37:02.9798730+03:00] LAUNCH FAILED: The Haven process is still alive, but its own diagnostic log records a startup failure. See the client log excerpt below.

@@ -1,0 +1,8 @@
+[1797933782] [host] Starting standalone Haven Host process.
+[1797933782] [host] Local Host API is running in standalone mode; UI is provided by Haven Client.
+[1797937147] [host] Starting standalone Haven Host process.
+[1797937147] [host] Startup failed: Не удалось занять локальный порт 4174: Обычно разрешается только одно использование адреса сокета (протокол/сетевой адрес/порт). (os error 10048). Возможно, запущен Haven Host из другой папки. Проверь путь процесса на порту 4174; другой экземпляр не будет использоваться автоматически.
+[1797937151] [host] Starting standalone Haven Host process.
+[1797937151] [host] Startup failed: Не удалось занять локальный порт 4174: Обычно разрешается только одно использование адреса сокета (протокол/сетевой адрес/порт). (os error 10048). Возможно, запущен Haven Host из другой папки. Проверь путь процесса на порту 4174; другой экземпляр не будет использоваться автоматически.
+[1797942989] [host] Starting standalone Haven Host process.
+[1797942989] [host] Local Host API is running in standalone mode; UI is provided by Haven Client.
