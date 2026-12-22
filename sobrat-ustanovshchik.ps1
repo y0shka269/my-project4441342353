@@ -318,7 +318,7 @@ try {
     Copy-Item $releaseHost -Destination (Join-Path $portableDir 'haven-host.exe') -Force
     Copy-Item (Join-Path $project 'Start-Haven.ps1') -Destination (Join-Path $portableDir 'Start-Haven.ps1') -Force
     Copy-Item (Join-Path $project 'ZAPUSTIT-HAVEN.bat') -Destination (Join-Path $portableDir 'ZAPUSTIT-HAVEN.bat') -Force
-    Copy-Item (Join-Path $project 'web\haven.ico') -Destination (Join-Path $portableDir 'Haven-Wings.ico') -Force
+    Copy-Item (Join-Path $project 'assets\haven.ico') -Destination (Join-Path $portableDir 'Haven-Wings.ico') -Force
     try {
         $shortcutPath = Join-Path $portableDir 'Haven Control.lnk'
         $powershellExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
