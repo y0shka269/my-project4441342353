@@ -1,0 +1,124 @@
+<Page
+    x:Class="Haven.Client.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="20" Padding="30,24,30,36" MaxWidth="980" HorizontalAlignment="Left">
+            <StackPanel Spacing="5">
+                <TextBlock Text="Настройки" FontSize="30" FontWeight="SemiBold" />
+                <TextBlock Text="Оформление Haven и расположение файлов выбранного сервера." Style="{StaticResource MutedText}" FontSize="14" />
+            </StackPanel>
+
+            <Border Style="{StaticResource HavenCard}">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="ВНЕШНИЙ ВИД" Style="{StaticResource Eyebrow}" />
+                    <TextBlock Text="Тема приложения" Style="{StaticResource SectionTitle}" FontSize="19" />
+                    <TextBlock Text="Можно использовать тему Windows или выбрать светлый/тёмный режим для Haven." Style="{StaticResource MutedText}" />
+                    <ComboBox x:Name="ThemeModeComboBox" Width="250" HorizontalAlignment="Left" SelectionChanged="ThemeMode_SelectionChanged">
+                        <ComboBoxItem Content="Как в Windows" Tag="System" />
+                        <ComboBoxItem Content="Тёмная" Tag="Dark" />
+                        <ComboBoxItem Content="Светлая" Tag="Light" />
+                    </ComboBox>
+                    <TextBlock Text="Акцентный цвет" Style="{StaticResource SectionTitle}" FontSize="16" />
+                    <ComboBox x:Name="AccentComboBox" Width="250" HorizontalAlignment="Left" SelectionChanged="Accent_SelectionChanged">
+                        <ComboBoxItem Content="Коралловый" Tag="Coral" />
+                        <ComboBoxItem Content="Фиолетовый" Tag="Violet" />
+                        <ComboBoxItem Content="Голубой" Tag="Cyan" />
+                        <ComboBoxItem Content="Золотой" Tag="Gold" />
+                    </ComboBox>
+                    <Button x:Name="ResetAppearanceButton" Content="Сбросить оформление" Click="ResetAppearance_Click" HorizontalAlignment="Left" />
+                    <TextBlock Text="Навигация" Style="{StaticResource SectionTitle}" FontSize="16" />
+                    <ToggleSwitch x:Name="CompactSidebarToggle" Header="Компактная боковая панель" OnContent="Компактная" OffContent="Развёрнутая" Toggled="CompactSidebar_Toggled" />
+                    <TextBlock Text="Стартовый экран" FontSize="13" FontWeight="SemiBold" />
+                    <ComboBox x:Name="StartPageComboBox" Width="250" HorizontalAlignment="Left" SelectionChanged="StartPage_SelectionChanged">
+                        <ComboBoxItem Content="Обзор" Tag="overview" />
+                        <ComboBoxItem Content="Сервер" Tag="server" />
+                        <ComboBoxItem Content="Производительность" Tag="performance" />
+                        <ComboBoxItem Content="Файлы и миры" Tag="files" />
+                        <ComboBoxItem Content="Участники и Discord" Tag="members" />
+                    </ComboBox>
+                    <Button Content="Сбросить размер окна" Click="ResetWindowSize_Click" HorizontalAlignment="Left" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource HavenCard}">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="СЕРВЕР" Style="{StaticResource Eyebrow}" />
+                    <TextBlock Text="Рабочая папка Minecraft" Style="{StaticResource SectionTitle}" FontSize="19" />
+                    <TextBlock Text="Выбери папку, где находятся мир, server.properties и файл ядра (.jar). Haven сохранит выбор для следующих запусков." Style="{StaticResource MutedText}" />
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="ServerFolderBox" IsReadOnly="True" PlaceholderText="Папка сервера не выбрана" />
+                        <Button Grid.Column="1" Content="Выбрать…" Click="ChooseServerFolder_Click" />
+                        <Button x:Name="OpenServerFolderButton" Grid.Column="2" Content="Открыть" Click="OpenServerFolder_Click" IsEnabled="False" />
+                        <Button x:Name="CopyServerFolderButton" Grid.Column="3" Content="Копировать" Click="CopyServerFolder_Click" IsEnabled="False" />
+                    </Grid>
+                    <TextBlock x:Name="FolderStatus" Text="" Style="{StaticResource MutedText}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource HavenCard}">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="ЗАПУСК" Style="{StaticResource Eyebrow}" />
+                    <TextBlock Text="Java и память" Style="{StaticResource SectionTitle}" FontSize="19" />
+                    <TextBlock Text="Параметры применяются при следующем запуске сервера. Оставь путь пустым, чтобы использовать Java из PATH." Style="{StaticResource MutedText}" />
+                    <TextBlock Text="Host разрешает читать и сохранять параметры запуска только авторизованным пользователям; одного входа в Discord может быть недостаточно." Style="{StaticResource MutedText}" FontSize="12" />
+                    <TextBlock Text="Исполняемый файл Java (необязательно)" FontSize="13" FontWeight="SemiBold" />
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="JavaPathBox" PlaceholderText="Java из PATH" TextChanged="LaunchInput_Changed" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                            <Button Content="Обзор…" Click="ChooseJava_Click" />
+                            <Button Content="Java из PATH" Click="UsePath_Click" />
+                        </StackPanel>
+                    </Grid>
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Начальная память Xms (МБ)" FontSize="13" FontWeight="SemiBold" />
+                            <NumberBox x:Name="XmsBox" Minimum="128" Maximum="262144" SmallChange="256" Value="1024" SpinButtonPlacementMode="Inline" ValueChanged="LaunchInput_ValueChanged" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="6">
+                            <TextBlock Text="Максимальная память Xmx (МБ)" FontSize="13" FontWeight="SemiBold" />
+                            <NumberBox x:Name="XmxBox" Minimum="128" Maximum="262144" SmallChange="512" Value="4096" SpinButtonPlacementMode="Inline" ValueChanged="LaunchInput_ValueChanged" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="Память задаётся целым числом МБ; допустимо 128–262144, Xms не выше Xmx." Style="{StaticResource MutedText}" FontSize="12" />
+                    <TextBlock Text="Быстрый профиль памяти" FontSize="13" FontWeight="SemiBold" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="2 ГБ" Tag="2048" Click="MemoryPreset_Click" />
+                        <Button Content="4 ГБ" Tag="4096" Click="MemoryPreset_Click" />
+                        <Button Content="6 ГБ" Tag="6144" Click="MemoryPreset_Click" />
+                        <Button Content="8 ГБ" Tag="8192" Click="MemoryPreset_Click" />
+                    </StackPanel>
+                    <TextBlock x:Name="LaunchPreview" Text="-Xms1024M  -Xmx4096M" FontFamily="Consolas" FontSize="13" />
+                    <TextBlock x:Name="LaunchDirtyHint" Text="" Style="{StaticResource MutedText}" FontSize="12" />
+                    <Button x:Name="SaveLaunchButton" Content="Сохранить параметры запуска" Click="SaveLaunch_Click" HorizontalAlignment="Left" IsEnabled="False" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource HavenCard}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="ЯЗЫК" Style="{StaticResource Eyebrow}" />
+                    <TextBlock Text="Язык интерфейса" Style="{StaticResource SectionTitle}" FontSize="19" />
+                    <TextBlock Text="Выбор сохраняется на этом компьютере. Некоторые динамические сообщения пока могут оставаться на русском." Style="{StaticResource MutedText}" />
+                    <ComboBox x:Name="LanguageComboBox" Width="250" HorizontalAlignment="Left" SelectionChanged="Language_SelectionChanged">
+                        <ComboBoxItem Content="Русский" Tag="ru-RU" />
+                        <ComboBoxItem Content="English" Tag="en-US" />
+                    </ComboBox>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

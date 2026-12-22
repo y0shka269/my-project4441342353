@@ -1,0 +1,143 @@
+<Window
+    x:Class="Haven.Client.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Haven">
+    <Grid x:Name="ShellRoot" Background="{StaticResource HavenPageBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Custom caption: green, yellow, red controls remain on the right. -->
+        <Grid Grid.Row="0" Background="{StaticResource HavenShellBackgroundBrush}" Padding="18,0,16,0" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid x:Name="TitleBarDragArea" Grid.ColumnSpan="2" Background="Transparent"
+                  PointerPressed="TitleBar_PointerPressed" DoubleTapped="TitleBar_DoubleTapped">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="26" Height="26" CornerRadius="9" Background="#292340" VerticalAlignment="Center">
+                        <TextBlock Text="H" FontSize="16" FontWeight="Bold" Foreground="{StaticResource HavenAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="0">
+                        <TextBlock Text="HAVEN" FontSize="11" FontWeight="Bold" CharacterSpacing="150" />
+                        <TextBlock Text="Minecraft Control" FontSize="10" Foreground="{StaticResource HavenMutedTextBrush}" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+                <Button x:Name="MaximizeWindowButton" Width="15" Height="15" MinWidth="15" MinHeight="15" Padding="0" BorderThickness="0" CornerRadius="8" Background="#57D58A" Foreground="#153822" FontSize="9" FontWeight="Bold" Content="+" Click="MaximizeWindow_Click" AutomationProperties.Name="Развернуть или восстановить окно" ToolTipService.ToolTip="Развернуть / восстановить" />
+                <Button x:Name="MinimizeWindowButton" Width="15" Height="15" MinWidth="15" MinHeight="15" Padding="0" BorderThickness="0" CornerRadius="8" Background="#F2C14E" Foreground="#49390D" FontSize="9" FontWeight="Bold" Content="−" Click="MinimizeWindow_Click" AutomationProperties.Name="Свернуть окно" ToolTipService.ToolTip="Свернуть" />
+                <Button x:Name="CloseWindowButton" Width="15" Height="15" MinWidth="15" MinHeight="15" Padding="0" BorderThickness="0" CornerRadius="8" Background="#F16B70" Foreground="#52191C" FontSize="9" FontWeight="Bold" Content="×" Click="CloseWindow_Click" AutomationProperties.Name="Закрыть окно" ToolTipService.ToolTip="Закрыть" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Standard XAML sidebar avoids the previous navigation control template resource lookup. -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="SidebarColumn" Width="248" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border x:Name="SidebarPanel" Grid.Column="0"
+                    Background="{StaticResource HavenShellBackgroundBrush}"
+                    BorderBrush="{StaticResource HavenCardBorderBrush}" BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Padding="14,16,14,12" RowSpacing="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="36" Height="36" CornerRadius="12" Background="#292340" VerticalAlignment="Top">
+                            <TextBlock Text="H" FontSize="19" FontWeight="Bold" Foreground="{StaticResource HavenAccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel x:Name="SidebarBrandText" Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                            <TextBlock Text="Haven" FontSize="16" FontWeight="Bold" />
+                            <TextBlock Text="SERVER CONTROL" FontSize="9" CharacterSpacing="100" Foreground="{StaticResource HavenMutedTextBrush}" />
+                        </StackPanel>
+                        <Button x:Name="CollapseSidebarButton" Grid.Row="1" Grid.ColumnSpan="2"
+                                HorizontalAlignment="Right" Width="36" Height="32" Padding="0"
+                                Content="☰" Click="CollapseSidebar_Click"
+                                AutomationProperties.Name="Свернуть или развернуть боковую панель"
+                                ToolTipService.ToolTip="Свернуть / развернуть панель" />
+                    </Grid>
+
+                    <StackPanel Grid.Row="1" Margin="10,8,10,8" Spacing="5">
+                        <TextBlock x:Name="MenuCaption" Text="РАЗДЕЛЫ" FontSize="10" FontWeight="Bold"
+                                   CharacterSpacing="120" Foreground="{StaticResource HavenMutedTextBrush}"
+                                   Margin="12,4,0,8" />
+                        <Button x:Name="OverviewButton" Tag="overview" Style="{StaticResource SidebarButton}" Click="NavigationButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <SymbolIcon Symbol="Home" />
+                                <TextBlock x:Name="OverviewLabel" Text="Обзор" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="ServerButton" Tag="server" Style="{StaticResource SidebarButton}" Click="NavigationButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <SymbolIcon Symbol="Globe" />
+                                <TextBlock x:Name="ServerLabel" Text="Сервер" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="PerformanceButton" Tag="performance" Style="{StaticResource SidebarButton}" Click="NavigationButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <SymbolIcon Symbol="Forward" />
+                                <TextBlock x:Name="PerformanceLabel" Text="Производительность" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Rectangle Height="1" Fill="{StaticResource HavenCardBorderBrush}" Margin="8,8,8,6" />
+                        <Button x:Name="FilesButton" Tag="files" Style="{StaticResource SidebarButton}" Click="NavigationButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <SymbolIcon Symbol="Folder" />
+                                <TextBlock x:Name="FilesLabel" Text="Файлы и миры" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="MembersButton" Tag="members" Style="{StaticResource SidebarButton}" Click="NavigationButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <SymbolIcon Symbol="People" />
+                                <TextBlock x:Name="MembersLabel" Text="Участники и Discord" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Margin="10,8,10,14" Spacing="10">
+                        <Button x:Name="SettingsButton" Tag="settings" Style="{StaticResource SidebarButton}" Click="SettingsButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <SymbolIcon Symbol="Setting" />
+                                <TextBlock x:Name="SettingsLabel" Text="Настройки" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Border Padding="12,10" CornerRadius="14" Background="{StaticResource HavenCardBackgroundBrush}"
+                                BorderBrush="{StaticResource HavenCardBorderBrush}" BorderThickness="1">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Ellipse Width="8" Height="8" Fill="#57D58A" VerticalAlignment="Center" />
+                                <StackPanel x:Name="LocalHostFooterText" VerticalAlignment="Center" Spacing="1">
+                                    <TextBlock Text="Локальный Host" FontSize="12" FontWeight="SemiBold" />
+                                    <TextBlock x:Name="LocalHostSubtitle" Text="Только этот компьютер" FontSize="10" Foreground="{StaticResource HavenMutedTextBrush}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Frame x:Name="ContentFrame" Grid.Column="1" />
+        </Grid>
+    </Grid>
+</Window>
