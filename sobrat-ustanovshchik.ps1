@@ -68,7 +68,7 @@ try {
         if ($nestedProject) { $project = $nestedProject.FullName; $projectMarker = Join-Path $project 'client\Haven.Client\Haven.Client.csproj' }
     }
     if (-not (Test-Path $projectMarker -PathType Leaf)) {
-        throw 'Полный проект не найден рядом со сборщиком. Распакуй весь ZIP и запусти BAT из папки, где находятся Cargo.toml, client, installer и src.'
+        throw 'Полный проект не найден рядом со сборщиком. Распакуй весь ZIP и запусти BAT из папки, где находятся Cargo.toml внутри host, client, installer и host\\src.'
     }
     $clientProject = $projectMarker
     $installerScript = Join-Path $project 'installer\Haven.iss'
@@ -176,7 +176,7 @@ try {
         'exit /b %errorlevel%'
     ) | Set-Content -Encoding ASCII $cmdFile
     try {
-        Push-Location $project
+        Push-Location (Join-Path $project 'host')
         try {
             & $env:ComSpec /d /c "`"$cmdFile`""
             if ($LASTEXITCODE -ne 0) { throw 'Rust Host build failed.' }

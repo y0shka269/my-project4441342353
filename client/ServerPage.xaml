@@ -1,0 +1,49 @@
+<Page
+    x:Class="Haven.Client.Pages.ServerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="14">
+            <TextBlock Text="Сервер" FontSize="28" FontWeight="SemiBold" />
+            <TextBlock Text="Состояние и основные действия для выбранного Minecraft-сервера." TextWrapping="Wrap" />
+
+            <Border Padding="18" BorderThickness="1" CornerRadius="10">
+                <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="9">
+                        <Ellipse x:Name="StateIndicator" Width="9" Height="9" Fill="#89909E" VerticalAlignment="Center" />
+                        <TextBlock x:Name="StateLabel" Text="Проверка состояния" FontSize="14" FontWeight="SemiBold" />
+                    </StackPanel>
+                    <TextBlock x:Name="ServerName" Text="Minecraft server" FontSize="22" FontWeight="SemiBold" />
+                    <TextBlock x:Name="ServerSummary" Text="Подключение к Host…" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="StartButton" Content="Запустить" Click="Start_Click" />
+                        <Button x:Name="StopButton" Content="Остановить" Click="Stop_Click" />
+                    </StackPanel>
+                    <TextBlock Text="ЯДРО" FontSize="10" />
+                    <TextBlock x:Name="CoreValue" Text="—" />
+                    <TextBlock Text="ВЕРСИЯ MINECRAFT" FontSize="10" />
+                    <TextBlock x:Name="VersionValue" Text="—" />
+                    <TextBlock Text="ИГРОКИ ОНЛАЙН" FontSize="10" />
+                    <TextBlock x:Name="PlayersValue" Text="—" />
+                    <TextBlock Text="АПТАЙМ" FontSize="10" />
+                    <TextBlock x:Name="UptimeValue" Text="—" />
+                </StackPanel>
+            </Border>
+
+            <Border Padding="18" BorderThickness="1" CornerRadius="10">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Управление" FontSize="18" FontWeight="SemiBold" />
+                    <TextBlock Text="Серверная консоль" FontSize="18" FontWeight="SemiBold" />
+                    <TextBlock x:Name="ConsoleStatus" Text="Вывод Host появится здесь после подключения." TextWrapping="Wrap" />
+                    <TextBox x:Name="ConsoleOutput" MinHeight="220" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap" FontFamily="Consolas" FontSize="12" />
+                    <StackPanel Spacing="8">
+                        <TextBox x:Name="CommandInput" PlaceholderText="Введите команду, например list" KeyDown="CommandInput_KeyDown" />
+                        <Button x:Name="SendCommandButton" Content="Отправить" Click="SendCommand_Click" IsEnabled="False" />
+                        <Button Content="Обновить состояние" Click="Refresh_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <TextBlock x:Name="Message" TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>
